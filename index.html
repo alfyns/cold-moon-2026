@@ -32,7 +32,7 @@
       display: block;
     }
 
-    /* Live Interactive Petals & Touch Burst Canvas */
+    /* Live Interactive Petals, Lanterns & Touch Burst Canvas */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -52,6 +52,90 @@
       z-index: 1;
     }
 
+    /* Floating Music Button */
+    #music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(20, 14, 26, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      color: #fde68a;
+      border-radius: 50px;
+      padding: 8px 14px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      transition: all 0.3s ease;
+    }
+    #music-btn.playing {
+      border-color: #f472b6;
+      color: #fbcfe8;
+      box-shadow: 0 0 18px rgba(244, 114, 182, 0.45);
+    }
+
+    /* Clickable Invisible Hitbox over the 3D Moon for Zoom Transition */
+    #moon-hitbox {
+      position: fixed;
+      top: 12vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      z-index: 5;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    /* Secret Moon Zoom Overlay Page */
+    #moon-portal {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: radial-gradient(circle at 50% 45%, #2b1a12 0%, #0d0814 55%, #030206 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.18);
+      transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #moon-portal.open {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+    .portal-card {
+      max-width: 440px;
+      width: 100%;
+      background: linear-gradient(160deg, rgba(35, 22, 30, 0.82) 0%, rgba(12, 9, 20, 0.92) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      border-radius: 28px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 40px rgba(251, 146, 60, 0.2);
+    }
+    .portal-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #fff7ed 0%, #fde68a 60%, #fda4af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
     /* Misty Pine Forest Parallax Layer */
     .forest-layer {
       position: fixed;
@@ -67,7 +151,6 @@
         radial-gradient(ellipse at 15% 100%, rgba(251, 146, 60, 0.12) 0%, transparent 55%);
       transition: transform 0.1s linear;
     }
-
     .forest-svg {
       position: absolute;
       bottom: 0;
@@ -91,12 +174,7 @@
       opacity: 0.9;
       transition: transform 0.12s ease-out;
     }
-
-    .code-flowers svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+    .code-flowers svg { display: block; width: 100%; height: auto; }
 
     /* Foreground Content */
     .content {
@@ -108,10 +186,7 @@
       text-align: center;
       pointer-events: none;
     }
-
-    .interactive {
-      pointer-events: auto;
-    }
+    .interactive { pointer-events: auto; }
 
     /* Hero Section */
     .hero {
@@ -123,7 +198,6 @@
       padding-bottom: 48px;
       position: relative;
     }
-
     .hero-badge {
       display: inline-block;
       padding: 6px 16px;
@@ -139,7 +213,6 @@
       margin-bottom: 14px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
     }
-
     .hero-title-wrap {
       padding: 20px 26px;
       border-radius: 26px;
@@ -149,7 +222,6 @@
       border: 1px solid rgba(253, 164, 175, 0.22);
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.58);
     }
-
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.75rem;
@@ -161,7 +233,6 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.95));
     }
-
     .hero h1 .script-name {
       font-family: 'Dancing Script', cursive;
       font-size: 3.45rem;
@@ -172,7 +243,6 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 4px 22px rgba(244, 114, 182, 0.55));
     }
-
     .hero p {
       font-size: 0.9rem;
       color: #f1f5f9;
@@ -181,16 +251,14 @@
       font-weight: 400;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
-
     .tap-hint {
       margin-top: 10px;
       font-size: 0.68rem;
-      color: #fda4af;
-      letter-spacing: 1.4px;
+      color: #fde68a;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
-      opacity: 0.85;
+      opacity: 0.9;
     }
-
     .scroll-hint {
       margin-top: 22px;
       font-size: 0.7rem;
@@ -203,13 +271,11 @@
       gap: 6px;
       animation: floatHint 2.2s ease-in-out infinite;
     }
-
     .scroll-line {
       width: 1px;
       height: 26px;
       background: linear-gradient(to bottom, #fda4af, transparent);
     }
-
     @keyframes floatHint {
       0%, 100% { transform: translateY(0); opacity: 0.55; }
       50% { transform: translateY(6px); opacity: 1; }
@@ -230,12 +296,7 @@
       transform: translateY(28px) scale(0.98);
       transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .card.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
+    .card.visible { opacity: 1; transform: translateY(0) scale(1); }
     .card-kicker {
       font-size: 0.68rem;
       letter-spacing: 2.2px;
@@ -244,7 +305,6 @@
       margin-bottom: 6px;
       font-weight: 600;
     }
-
     .card h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.15rem;
@@ -262,7 +322,6 @@
       gap: 9px;
       margin-top: 20px;
     }
-
     .counter-box {
       background: linear-gradient(180deg, rgba(244, 114, 182, 0.14) 0%, rgba(167, 139, 250, 0.04) 100%);
       border-radius: 16px;
@@ -270,7 +329,6 @@
       border: 1px solid rgba(253, 164, 175, 0.25);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
-
     .counter-box span {
       display: block;
       font-size: 1.55rem;
@@ -279,7 +337,6 @@
       line-height: 1.2;
       font-variant-numeric: tabular-nums;
     }
-
     .counter-box small {
       font-size: 0.62rem;
       color: #fde68a;
@@ -295,7 +352,6 @@
       gap: 10px;
       margin-top: 18px;
     }
-
     .stat-item {
       background: rgba(255, 255, 255, 0.04);
       padding: 14px 10px;
@@ -304,7 +360,6 @@
       font-size: 0.78rem;
       color: #cbd5e1;
     }
-
     .stat-item strong {
       display: block;
       color: #fde68a;
@@ -323,13 +378,7 @@
       background: linear-gradient(135deg, #fde68a 0%, #fda4af 50%, #c084fc 100%);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(244, 114, 182, 0.28);
     }
-
-    .rosary-img {
-      width: 100%;
-      max-width: 290px;
-      border-radius: 17px;
-      display: block;
-    }
+    .rosary-img { width: 100%; max-width: 290px; border-radius: 17px; display: block; }
 
     .message-text {
       line-height: 1.8;
@@ -338,7 +387,6 @@
       margin-top: 12px;
       font-weight: 300;
     }
-
     .quote-box {
       margin-top: 18px;
       padding: 14px 16px;
@@ -350,10 +398,103 @@
       font-size: 0.92rem;
       line-height: 1.65;
     }
+    .highlight { color: #fda4af; font-weight: 600; }
 
-    .highlight {
-      color: #fda4af;
-      font-weight: 600;
+    /* Release a Wish Sky Lantern Input */
+    .wish-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.94rem;
+      outline: none;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .wish-input::placeholder { color: #94a3b8; }
+    #wish-status {
+      font-size: 0.82rem;
+      color: #fde68a;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    /* 3D Envelope / Letter Reveal */
+    .env-container {
+      margin: 22px auto 6px;
+      width: 240px;
+      height: 155px;
+      position: relative;
+      cursor: pointer;
+      perspective: 900px;
+    }
+    .env-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #3b1d36 0%, #241328 100%);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6), 0 0 25px rgba(244, 114, 182, 0.25);
+      overflow: hidden;
+    }
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 85px;
+      background: linear-gradient(180deg, #522449 0%, #381834 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      border-bottom: 1px solid rgba(253, 230, 138, 0.35);
+    }
+    .env-seal {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fb7185, #be123c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      z-index: 4;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+      transition: opacity 0.3s ease;
+    }
+    .env-container.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+    .env-container.open .env-seal { opacity: 0; }
+    .env-tap-text {
+      position: absolute;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fde68a;
+      z-index: 2;
+    }
+
+    #secret-note {
+      display: none;
+      margin-top: 20px;
+      padding: 20px 18px;
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.16), rgba(15, 12, 28, 0.65));
+      border-radius: 18px;
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      animation: letterSlide 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes letterSlide {
+      from { opacity: 0; transform: translateY(24px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* Modern Button */
@@ -361,36 +502,18 @@
       background: linear-gradient(135deg, #f59e0b 0%, #f472b6 55%, #c084fc 100%);
       color: #ffffff;
       border: none;
-      padding: 15px 30px;
-      font-size: 0.96rem;
+      padding: 14px 28px;
+      font-size: 0.95rem;
       border-radius: 50px;
       cursor: pointer;
       margin-top: 14px;
       font-weight: 600;
       letter-spacing: 0.4px;
       box-shadow: 0 12px 28px rgba(244, 114, 182, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s;
       width: 100%;
     }
-
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    #secret-note {
-      display: none;
-      margin-top: 20px;
-      padding: 20px 18px;
-      background: linear-gradient(145deg, rgba(244, 114, 182, 0.16), rgba(15, 12, 28, 0.6));
-      border-radius: 18px;
-      border: 1px solid rgba(253, 164, 175, 0.4);
-      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    .btn:active { transform: scale(0.96); }
 
     footer {
       margin-top: 34px;
@@ -412,13 +535,7 @@
       padding: 20px;
       transition: opacity 0.65s ease, visibility 0.65s ease;
     }
-
-    #lock-screen.unlocked {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
+    #lock-screen.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
     .lock-card {
       background: linear-gradient(160deg, rgba(28, 18, 34, 0.85) 0%, rgba(12, 9, 20, 0.92) 100%);
       backdrop-filter: blur(24px);
@@ -432,12 +549,7 @@
       text-align: center;
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
     }
-
-    .lock-icon {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-    }
-
+    .lock-icon { font-size: 2.2rem; margin-bottom: 10px; }
     .lock-card h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2rem;
@@ -446,14 +558,7 @@
       -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
     }
-
-    .lock-hint {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      margin-bottom: 22px;
-      line-height: 1.5;
-    }
-
+    .lock-hint { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 22px; line-height: 1.5; }
     .lock-input {
       width: 100%;
       padding: 14px 16px;
@@ -467,28 +572,10 @@
       outline: none;
       margin-bottom: 12px;
     }
-
-    .lock-input::placeholder {
-      font-size: 0.88rem;
-      color: #94a3b8;
-    }
-
-    .lock-input:focus {
-      border-color: #fde68a;
-      box-shadow: 0 0 18px rgba(253, 230, 138, 0.25);
-    }
-
-    #lock-error {
-      color: #fb7185;
-      font-size: 0.82rem;
-      min-height: 20px;
-      margin-top: 8px;
-    }
-
-    .shake {
-      animation: shakeAnim 0.38s ease;
-    }
-
+    .lock-input::placeholder { font-size: 0.88rem; color: #94a3b8; }
+    .lock-input:focus { border-color: #fde68a; box-shadow: 0 0 18px rgba(253, 230, 138, 0.25); }
+    #lock-error { color: #fb7185; font-size: 0.82rem; min-height: 20px; margin-top: 8px; }
+    .shake { animation: shakeAnim 0.38s ease; }
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-8px); }
@@ -503,6 +590,9 @@
 </head>
 <body>
 
+  <!-- Floating Soft Music Button -->
+  <button id="music-btn" onclick="toggleMusic()">🎵 <span id="music-label">Play Music</span></button>
+
   <!-- 2-Step Lock Screen -->
   <div id="lock-screen">
     <div class="lock-card" id="lock-card">
@@ -510,13 +600,11 @@
       <h2 id="lock-title">For Someone Special</h2>
       <p class="lock-hint" id="lock-hint">What is your name? ✨</p>
 
-      <!-- Step 1: Name -->
       <div id="step-name">
         <input type="text" id="lock-input" class="lock-input" placeholder="Enter name..." autocomplete="off" />
         <button class="btn" style="margin-top: 4px;" onclick="checkName()">Next &rarr;</button>
       </div>
 
-      <!-- Step 2: Special Date -->
       <div id="step-date" style="display: none;">
         <input type="date" id="date-input" class="lock-input" style="color-scheme: dark;" />
         <button class="btn" style="margin-top: 4px;" onclick="checkDate()">Unlock ✨</button>
@@ -525,6 +613,24 @@
       <div id="lock-error"></div>
     </div>
   </div>
+
+  <!-- Secret Moon Zoom Portal Page -->
+  <div id="moon-portal" onclick="closeMoonPortal(event)">
+    <div class="portal-card" onclick="event.stopPropagation()">
+      <div style="font-size: 2.2rem; margin-bottom: 8px;">🌕✨</div>
+      <h2>Inside the Cold Moon</h2>
+      <p class="message-text">
+        You found the secret page hidden inside our Moon! Every time I look up at the night sky, I realize how lucky I am that out of billions of stars and people, our paths crossed.
+      </p>
+      <p class="message-text" style="color: #fde68a; font-style: italic; margin-top: 14px;">
+        "Thank you for being my peace, my prayer, and my favorite place to return to."
+      </p>
+      <button class="btn" style="margin-top: 22px;" onclick="closeMoonPortal()">&larr; Back to the Stars</button>
+    </div>
+  </div>
+
+  <!-- Clickable Hitbox over the 3D Moon -->
+  <div id="moon-hitbox" title="Tap the Moon" onclick="openMoonPortal()"></div>
 
   <!-- 3D Moon Canvas -->
   <canvas id="bg-canvas"></canvas>
@@ -597,7 +703,7 @@
     </svg>
   </div>
 
-  <!-- Live Falling Petals & Touch Burst Canvas -->
+  <!-- Live Falling Petals, Lanterns & Touch Burst Canvas -->
   <canvas id="fx-canvas"></canvas>
 
   <div class="content">
@@ -610,7 +716,7 @@
           <span class="script-name">Rosemary</span>
         </h1>
         <p>Under the Cold Moon, my heart found its home ✨</p>
-        <div class="tap-hint">Tap anywhere for petals &amp; sparkles</div>
+        <div class="tap-hint">Tap the Moon for a secret &bull; Tap anywhere for petals</div>
       </div>
       <div class="scroll-hint">
         <span>Scroll to explore</span>
@@ -647,6 +753,16 @@
       </div>
     </div>
 
+    <!-- Release a Wish Sky Lantern Card -->
+    <div class="card interactive">
+      <div class="card-kicker">Under the Stars</div>
+      <h2>Release a Wish 🏮</h2>
+      <p class="message-text" style="margin-top: 0;">Type a wish for us and watch it float up to the Cold Moon...</p>
+      <input type="text" id="wish-input" class="wish-input" placeholder="Write your wish here..." maxlength="80" />
+      <button class="btn" onclick="releaseWish()">Release to the Sky ✨</button>
+      <div id="wish-status"></div>
+    </div>
+
     <!-- Rosary Card -->
     <div class="card interactive">
       <div class="card-kicker">Priceless Treasure</div>
@@ -665,11 +781,29 @@
       </p>
     </div>
 
-    <!-- Secret Promise Card -->
+    <!-- Time Capsule 2027 Card -->
     <div class="card interactive">
-      <div class="card-kicker">A Note for You</div>
+      <div class="card-kicker">Locked Time Capsule</div>
+      <h2>Open Next Christmas 2027 ⏳</h2>
+      <p class="message-text" style="margin-top: 0;">A sealed promise waiting for us on December 25, 2027...</p>
+      <div class="counter-grid">
+        <div class="counter-box"><span id="tc-days">0</span><small>Days</small></div>
+        <div class="counter-box"><span id="tc-hours">0</span><small>Hours</small></div>
+        <div class="counter-box"><span id="tc-mins">0</span><small>Mins</small></div>
+        <div class="counter-box"><span id="tc-secs">0</span><small>Secs</small></div>
+      </div>
+    </div>
+
+    <!-- 3D Envelope / Secret Promise Card -->
+    <div class="card interactive">
+      <div class="card-kicker">A Sealed Letter</div>
       <h2>One Last Thing...</h2>
-      <button class="btn" onclick="revealNote(event)">Tap to Read My Promise</button>
+      <div class="env-container" id="envelope" onclick="openEnvelope(event)">
+        <div class="env-body"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">❤️</div>
+        <div class="env-tap-text">Tap to Open</div>
+      </div>
       <div id="secret-note">
         <p class="message-text" style="margin-top: 0;">
           This journey we started on September 8th is the most beautiful beginning of my life. Just like last night's Cold Moon, may our lives always be filled with light and peace. Every Christmas from now on, we will celebrate together just like this.<br><br>
@@ -685,11 +819,60 @@
 
   <script>
     // =====================================================
-    // 1. 3D CELESTIAL MOON SCENE (Three.js)
+    // 1. SOFT AMBIENT MUSIC (Web Audio API - No MP3 needed)
+    // =====================================================
+    let audioCtx = null, isPlaying = false, musicInterval = null;
+    const chords = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 392.00]  // G6
+    ];
+    let chordIdx = 0;
+
+    function playSoftChord() {
+      if (!audioCtx || !isPlaying) return;
+      const notes = chords[chordIdx % chords.length];
+      chordIdx++;
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + 1.2 + i * 0.2);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 4.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 4.5);
+      });
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('music-btn');
+      const label = document.getElementById('music-label');
+      if (!isPlaying) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        btn.classList.add('playing');
+        label.innerText = "Pause Music";
+        playSoftChord();
+        musicInterval = setInterval(playSoftChord, 4200);
+      } else {
+        isPlaying = false;
+        btn.classList.remove('playing');
+        label.innerText = "Play Music";
+        clearInterval(musicInterval);
+      }
+    }
+
+    // =====================================================
+    // 2. 3D CELESTIAL MOON SCENE (Three.js)
     // =====================================================
     const canvas = document.getElementById('bg-canvas');
     const scene = new THREE.Scene();
-
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.z = 5.6;
 
@@ -706,8 +889,7 @@
     function createHaloSprite() {
       const size = 512;
       const c = document.createElement('canvas');
-      c.width = size;
-      c.height = size;
+      c.width = size; c.height = size;
       const ctx = c.getContext('2d');
       const grad = ctx.createRadialGradient(size / 2, size / 2, size * 0.14, size / 2, size / 2, size * 0.5);
       grad.addColorStop(0, 'rgba(251, 146, 60, 0.45)');
@@ -718,24 +900,19 @@
       ctx.fillRect(0, 0, size, size);
       const tex = new THREE.CanvasTexture(c);
       const mat = new THREE.SpriteMaterial({
-        map: tex,
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
+        map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
       });
       const sprite = new THREE.Sprite(mat);
       sprite.scale.set(moonRadius * 4.6, moonRadius * 4.6, 1);
       return sprite;
     }
 
-    moonGroup.add(createHaloSprite());
+    const haloSprite = createHaloSprite();
+    moonGroup.add(haloSprite);
 
-    textureLoader.load('moon.jpg', (moonTex) => {
+    textureLoader.load('moon.png', (moonTex) => {
       const moonMat = new THREE.SpriteMaterial({
-        map: moonTex,
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
+        map: moonTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
       });
       const moonSprite = new THREE.Sprite(moonMat);
       moonSprite.scale.set(moonRadius * 2.55, moonRadius * 2.55, 1);
@@ -749,9 +926,7 @@
     const starsGeo = new THREE.BufferGeometry();
     const starCount = 1500;
     const starPositions = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount * 3; i++) {
-      starPositions[i] = (Math.random() - 0.5) * 42;
-    }
+    for (let i = 0; i < starCount * 3; i++) starPositions[i] = (Math.random() - 0.5) * 42;
     starsGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
     const starsMat = new THREE.PointsMaterial({
       color: 0xfef3c7, size: 0.045, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending
@@ -760,25 +935,30 @@
     scene.add(starField);
 
     let targetX = 0, targetY = 0, scrollY = 0, lastScrollY = 0;
+    let isMoonZoomed = false;
     const forestLayer = document.getElementById('forest-layer');
     const floralBottom = document.getElementById('floral-bottom');
+
+    function openMoonPortal() {
+      isMoonZoomed = true;
+      document.getElementById('moon-portal').classList.add('open');
+      createTouchBurst(window.innerWidth / 2, window.innerHeight * 0.28);
+    }
+    function closeMoonPortal() {
+      isMoonZoomed = false;
+      document.getElementById('moon-portal').classList.remove('open');
+    }
 
     window.addEventListener('scroll', () => {
       scrollY = window.scrollY;
       const scrollDelta = scrollY - lastScrollY;
       lastScrollY = scrollY;
-
       if (Math.abs(scrollDelta) > 4) {
         const count = Math.min(4, Math.floor(Math.abs(scrollDelta) / 8));
         for (let i = 0; i < count; i++) {
-          spawnBurstParticle(
-            Math.random() * fxCanvas.width,
-            scrollDelta > 0 ? fxCanvas.height - 20 : 20,
-            true
-          );
+          spawnBurstParticle(Math.random() * fxCanvas.width, scrollDelta > 0 ? fxCanvas.height - 20 : 20, true);
         }
       }
-
       const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
       const frac = scrollY / maxScroll;
       forestLayer.style.transform = `translateY(${frac * 28}px) scale(${1 + frac * 0.06})`;
@@ -787,8 +967,7 @@
 
     window.addEventListener('touchmove', (e) => {
       if (e.touches.length > 0) {
-        const tx = e.touches[0].clientX;
-        const ty = e.touches[0].clientY;
+        const tx = e.touches[0].clientX, ty = e.touches[0].clientY;
         targetX = (tx / window.innerWidth - 0.5) * 0.75;
         targetY = (ty / window.innerHeight - 0.5) * 0.75;
         if (Math.random() < 0.45) spawnBurstParticle(tx, ty, false);
@@ -805,13 +984,15 @@
     function animate3D() {
       requestAnimationFrame(animate3D);
       time += 0.01;
-      moonGroup.scale.setScalar(1 + Math.sin(time * 0.9) * 0.02);
+      const pulse = isPlaying ? Math.sin(time * 2.2) * 0.065 : Math.sin(time * 0.9) * 0.02;
+      moonGroup.scale.setScalar(1 + pulse);
       starField.rotation.y += 0.00025;
 
       const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
       const scrollFrac = scrollY / maxScroll;
+      const targetZ = isMoonZoomed ? 2.4 : (-scrollFrac * 2.0);
       moonGroup.position.y = (isMobile ? 1.15 : 1.05) - scrollFrac * 1.6;
-      moonGroup.position.z = -scrollFrac * 2.0;
+      moonGroup.position.z += (targetZ - moonGroup.position.z) * 0.08;
 
       camera.position.x += (targetX - camera.position.x) * 0.05;
       camera.position.y += (-targetY - camera.position.y) * 0.05;
@@ -821,7 +1002,7 @@
     animate3D();
 
     // =====================================================
-    // 2. LIVE INTERACTIVE PETALS & SPARKLES ENGINE
+    // 3. LIVE PETALS, SPARKLES & SKY LANTERNS ENGINE
     // =====================================================
     const fxCanvas = document.getElementById('fx-canvas');
     const fxCtx = fxCanvas.getContext('2d');
@@ -837,25 +1018,21 @@
     window.addEventListener('resize', resizeFx);
 
     const petalColors = ['#fbcfe8', '#f9a8d4', '#f472b6', '#e9d5ff', '#d8b4fe', '#c084fc', '#fde68a'];
-
     const petals = [];
-    const petalCount = isMobile ? 28 : 44;
-    for (let i = 0; i < petalCount; i++) {
+    for (let i = 0; i < (isMobile ? 28 : 44); i++) {
       petals.push({
-        x: Math.random() * fxCanvas.width,
-        y: Math.random() * fxCanvas.height,
-        size: Math.random() * 7 + 4.5,
-        speedY: Math.random() * 1.1 + 0.45,
-        speedX: Math.random() * 0.8 - 0.4,
-        rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.035,
-        swayPhase: Math.random() * Math.PI * 2,
+        x: Math.random() * fxCanvas.width, y: Math.random() * fxCanvas.height,
+        size: Math.random() * 7 + 4.5, speedY: Math.random() * 1.1 + 0.45,
+        speedX: Math.random() * 0.8 - 0.4, rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.035, swayPhase: Math.random() * Math.PI * 2,
         color: petalColors[Math.floor(Math.random() * (petalColors.length - 1))],
         opacity: Math.random() * 0.55 + 0.35
       });
     }
 
     const bursts = [];
+    const lanterns = [];
+
     function spawnBurstParticle(x, y, isScroll) {
       const isPetal = Math.random() < 0.6;
       const angle = Math.random() * Math.PI * 2;
@@ -865,37 +1042,46 @@
         vx: Math.cos(angle) * speed,
         vy: isScroll ? -Math.abs(Math.sin(angle) * speed) - 1.2 : Math.sin(angle) * speed - 0.8,
         size: isPetal ? (Math.random() * 6 + 4) : (Math.random() * 3 + 1.5),
-        life: 1,
-        decay: Math.random() * 0.018 + 0.012,
-        rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.12,
-        isPetal,
-        color: petalColors[Math.floor(Math.random() * petalColors.length)]
+        life: 1, decay: Math.random() * 0.018 + 0.012,
+        rot: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.12,
+        isPetal, color: petalColors[Math.floor(Math.random() * petalColors.length)]
       });
     }
 
     function createTouchBurst(x, y) {
-      for (let i = 0; i < 18; i++) {
-        spawnBurstParticle(x, y, false);
-      }
+      for (let i = 0; i < 18; i++) spawnBurstParticle(x, y, false);
     }
 
-    window.addEventListener('pointerdown', (e) => {
-      createTouchBurst(e.clientX, e.clientY);
-    });
+    function releaseWish() {
+      const input = document.getElementById('wish-input');
+      const status = document.getElementById('wish-status');
+      const text = input.value.trim();
+      if (!text) {
+        status.innerText = "Write a wish first! ✨";
+        return;
+      }
+      lanterns.push({
+        x: fxCanvas.width / 2 + (Math.random() - 0.5) * 80,
+        y: fxCanvas.height - 60,
+        vy: -(Math.random() * 1.4 + 1.3),
+        sway: Math.random() * Math.PI * 2,
+        text: text.slice(0, 24),
+        life: 1
+      });
+      createTouchBurst(fxCanvas.width / 2, fxCanvas.height * 0.6);
+      status.innerText = "Your wish is floating up to the Cold Moon! 🏮";
+      input.value = "";
+    }
+
+    window.addEventListener('pointerdown', (e) => createTouchBurst(e.clientX, e.clientY));
 
     function drawPetal(ctx, x, y, size, rot, color, opacity) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.globalAlpha = opacity;
-      ctx.fillStyle = color;
-      ctx.beginPath();
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = opacity;
+      ctx.fillStyle = color; ctx.beginPath();
       ctx.moveTo(0, -size);
       ctx.bezierCurveTo(size * 0.9, -size * 0.5, size * 0.9, size * 0.7, 0, size);
       ctx.bezierCurveTo(-size * 0.9, size * 0.7, -size * 0.9, -size * 0.5, 0, -size);
-      ctx.fill();
-      ctx.restore();
+      ctx.fill(); ctx.restore();
     }
 
     function animateFX() {
@@ -905,74 +1091,89 @@
       for (const p of petals) {
         p.swayPhase += 0.018;
         p.x += p.speedX + Math.sin(p.swayPhase) * 0.55;
-        p.y += p.speedY;
-        p.rot += p.rotSpeed;
-
-        if (p.y > fxCanvas.height + 20) {
-          p.y = -20;
-          p.x = Math.random() * fxCanvas.width;
-        }
+        p.y += p.speedY; p.rot += p.rotSpeed;
+        if (p.y > fxCanvas.height + 20) { p.y = -20; p.x = Math.random() * fxCanvas.width; }
         if (p.x > fxCanvas.width + 20) p.x = -20;
         if (p.x < -20) p.x = fxCanvas.width + 20;
-
         drawPetal(fxCtx, p.x, p.y, p.size, p.rot, p.color, p.opacity);
+      }
+
+      // Draw Sky Lanterns
+      for (let i = lanterns.length - 1; i >= 0; i--) {
+        const l = lanterns[i];
+        l.sway += 0.025;
+        l.y += l.vy;
+        l.x += Math.sin(l.sway) * 0.7;
+        if (l.y < -80) { lanterns.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.translate(l.x, l.y);
+        fxCtx.shadowColor = '#fb923c';
+        fxCtx.shadowBlur = 24;
+        const grad = fxCtx.createRadialGradient(0, 4, 2, 0, 0, 22);
+        grad.addColorStop(0, '#fef3c7');
+        grad.addColorStop(0.55, '#fb923c');
+        grad.addColorStop(1, 'rgba(245, 158, 11, 0.25)');
+        fxCtx.fillStyle = grad;
+        fxCtx.beginPath();
+        fxCtx.roundRect(-14, -18, 28, 34, 8);
+        fxCtx.fill();
+        fxCtx.shadowBlur = 0;
+        fxCtx.fillStyle = '#fde68a';
+        fxCtx.font = '11px Plus Jakarta Sans, sans-serif';
+        fxCtx.textAlign = 'center';
+        fxCtx.fillText(l.text, 0, 30);
+        fxCtx.restore();
       }
 
       for (let i = bursts.length - 1; i >= 0; i--) {
         const b = bursts[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.vy += 0.04;
-        b.rot += b.rotSpeed;
-        b.life -= b.decay;
-
-        if (b.life <= 0) {
-          bursts.splice(i, 1);
-          continue;
-        }
-
+        b.x += b.vx; b.y += b.vy; b.vy += 0.04; b.rot += b.rotSpeed; b.life -= b.decay;
+        if (b.life <= 0) { bursts.splice(i, 1); continue; }
         if (b.isPetal) {
           drawPetal(fxCtx, b.x, b.y, b.size, b.rot, b.color, b.life);
         } else {
-          fxCtx.save();
-          fxCtx.globalAlpha = b.life;
-          fxCtx.fillStyle = b.color;
-          fxCtx.shadowColor = b.color;
-          fxCtx.shadowBlur = 10;
-          fxCtx.beginPath();
-          fxCtx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
-          fxCtx.fill();
-          fxCtx.restore();
+          fxCtx.save(); fxCtx.globalAlpha = b.life; fxCtx.fillStyle = b.color;
+          fxCtx.shadowColor = b.color; fxCtx.shadowBlur = 10;
+          fxCtx.beginPath(); fxCtx.arc(b.x, b.y, b.size, 0, Math.PI * 2); fxCtx.fill(); fxCtx.restore();
         }
       }
     }
     animateFX();
 
-    // --- Scroll Reveal Animation for Cards ---
+    // --- Scroll Reveal ---
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
     }, { threshold: 0.12 });
     document.querySelectorAll('.card').forEach(card => observer.observe(card));
 
-    // --- Live Counter ---
+    // --- Live Counters (Together Since + Time Capsule 2027) ---
     const startDate = new Date("September 8, 2026 00:00:00").getTime();
-    function updateCounter() {
-      const diff = Date.now() - startDate;
-      document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-      document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      document.getElementById('minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      document.getElementById('seconds').innerText = Math.floor((diff % (1000 * 60)) / 1000);
-    }
-    setInterval(updateCounter, 1000);
-    updateCounter();
+    const capsuleDate = new Date("December 25, 2027 00:00:00").getTime();
+    function updateCounters() {
+      const now = Date.now();
+      const diff = now - startDate;
+      document.getElementById('days').innerText = Math.floor(diff / 86400000);
+      document.getElementById('hours').innerText = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById('minutes').innerText = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('seconds').innerText = Math.floor((diff % 60000) / 1000);
 
-    // --- Secret Note ---
-    function revealNote(e) {
-      const note = document.getElementById('secret-note');
-      note.style.display = 'block';
-      note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const tc = Math.max(0, capsuleDate - now);
+      document.getElementById('tc-days').innerText = Math.floor(tc / 86400000);
+      document.getElementById('tc-hours').innerText = Math.floor((tc % 86400000) / 3600000);
+      document.getElementById('tc-mins').innerText = Math.floor((tc % 3600000) / 60000);
+      document.getElementById('tc-secs').innerText = Math.floor((tc % 60000) / 1000);
+    }
+    setInterval(updateCounters, 1000);
+    updateCounters();
+
+    // --- 3D Envelope Open ---
+    function openEnvelope(e) {
+      document.getElementById('envelope').classList.add('open');
+      setTimeout(() => {
+        const note = document.getElementById('secret-note');
+        note.style.display = 'block';
+        note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 380);
       if (e) createTouchBurst(e.clientX, e.clientY);
     }
 
@@ -991,9 +1192,7 @@
 
     function checkName() {
       const input = document.getElementById('lock-input');
-      const enteredName = input.value.trim().toLowerCase();
-
-      if (ALLOWED_NAMES.includes(enteredName)) {
+      if (ALLOWED_NAMES.includes(input.value.trim().toLowerCase())) {
         document.getElementById('lock-error').innerText = "";
         document.getElementById('step-name').style.display = 'none';
         document.getElementById('step-date').style.display = 'block';
@@ -1007,11 +1206,8 @@
     }
 
     function checkDate() {
-      const dateInput = document.getElementById('date-input').value;
-      const screen = document.getElementById('lock-screen');
-
-      if (dateInput === SPECIAL_DATE) {
-        screen.classList.add('unlocked');
+      if (document.getElementById('date-input').value === SPECIAL_DATE) {
+        document.getElementById('lock-screen').classList.add('unlocked');
         document.body.style.overflowY = 'auto';
         createTouchBurst(window.innerWidth / 2, window.innerHeight / 2);
       } else {
@@ -1022,7 +1218,6 @@
     document.getElementById('lock-input').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') checkName();
     });
-
     document.body.style.overflowY = 'hidden';
   </script>
 </body>
