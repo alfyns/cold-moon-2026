@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Time Capsule 2027 &bull; Cold Moon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #24162b 0%, #0d0814 58%, #040308 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      text-decoration: none;
+      color: #fde68a;
+      background: rgba(15, 12, 26, 0.72);
+      border: 1px solid rgba(253, 230, 138, 0.32);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .vault-card {
+      max-width: 440px;
+      width: 100%;
+      background: linear-gradient(160deg, rgba(28, 18, 36, 0.82) 0%, rgba(10, 8, 18, 0.92) 100%);
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      border-top: 1px solid rgba(253, 230, 138, 0.55);
+      border-radius: 28px;
+      padding: 36px 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(192, 132, 252, 0.16);
+    }
+    .lock-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: rgba(253, 230, 138, 0.12);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      background: linear-gradient(135deg, #fff7ed 0%, #fde68a 55%, #fda4af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 24px 0;
+    }
+    .box {
+      background: rgba(244, 114, 182, 0.1);
+      border: 1px solid rgba(253, 164, 175, 0.28);
+      border-radius: 16px;
+      padding: 14px 4px;
+    }
+    .box span { display: block; font-size: 1.6rem; font-weight: 700; color: #fef3c7; }
+    .box small { font-size: 0.62rem; color: #fda4af; text-transform: uppercase; letter-spacing: 1px; }
+    .seal-note {
+      font-style: italic;
+      font-size: 0.86rem;
+      color: #fbcfe8;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn">&larr; Home</a>
+  <div class="vault-card">
+    <div class="lock-badge">Sealed Until Dec 25, 2027</div>
+    <h1>Our Time Capsule</h1>
+    <p>A promise locked in time from our very first Christmas together. Come back here next Christmas when this timer reaches zero.</p>
+    <div class="grid">
+      <div class="box"><span id="d">0</span><small>Days</small></div>
+      <div class="box"><span id="h">0</span><small>Hours</small></div>
+      <div class="box"><span id="m">0</span><small>Mins</small></div>
+      <div class="box"><span id="s">0</span><small>Secs</small></div>
+    </div>
+    <p class="seal-note">"No matter where life takes us next year, I want to open this capsule right beside you, Rosemary."</p>
+  </div>
+  <script>
+    const target = new Date("December 25, 2027 00:00:00").getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('d').innerText = Math.floor(diff / 86400000);
+      document.getElementById('h').innerText = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById('m').innerText = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('s').innerText = Math.floor((diff % 60000) / 1000);
+    }
+    setInterval(tick, 1000);
+    tick();
+  </script>
+</body>
+</html>
