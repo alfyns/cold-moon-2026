@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Sealed Letter &bull; For Rosemary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 25%, #2b1526 0%, #0d0814 60%, #040308 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .back-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      text-decoration: none;
+      color: #fde68a;
+      background: rgba(15, 12, 26, 0.72);
+      border: 1px solid rgba(253, 230, 138, 0.32);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      background: linear-gradient(135deg, #fff7ed 0%, #fde68a 60%, #fda4af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .sub { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 28px; }
+    .env-container {
+      width: 260px;
+      height: 168px;
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+      margin-bottom: 24px;
+    }
+    .env-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #431e3d 0%, #241226 100%);
+      border: 1px solid rgba(253, 230, 138, 0.5);
+      border-radius: 16px;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.65), 0 0 35px rgba(244, 114, 182, 0.25);
+    }
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 92px;
+      background: linear-gradient(180deg, #5c2752 0%, #3a1936 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      border-bottom: 1px solid rgba(253, 230, 138, 0.4);
+    }
+    .env-seal {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fb7185, #be123c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      z-index: 4;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+      transition: opacity 0.3s ease;
+    }
+    .env-container.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+    .env-container.open .env-seal { opacity: 0; }
+    .letter-card {
+      display: none;
+      max-width: 440px;
+      width: 100%;
+      background: linear-gradient(160deg, rgba(30, 20, 38, 0.88) 0%, rgba(12, 9, 20, 0.94) 100%);
+      border: 1px solid rgba(253, 164, 175, 0.42);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: left;
+      line-height: 1.85;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .letter-card .sig {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.85rem;
+      color: #fde68a;
+      margin-top: 16px;
+      display: block;
+      text-align: right;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn">&larr; Home</a>
+  <h1>A Letter For You</h1>
+  <p class="sub">Tap the wax seal to open it</p>
+
+  <div class="env-container" id="env" onclick="openLetter()">
+    <div class="env-body"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">❤️</div>
+  </div>
+
+  <div class="letter-card" id="letter">
+    My dearest Rosemary,<br><br>
+    This journey we started on September 8th is the most beautiful beginning of my life. Thank you for bringing me back to life when I was at my worst, and for loving me enough to keep me in your prayers.<br><br>
+    Just like last night's rare Cold Moon, may our lives always be filled with light and peace. Every Christmas from now on, I want to celebrate right beside you.
+    <span class="sig">Forever yours, Alfy</span>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById('env').classList.add('open');
+      setTimeout(() => {
+        document.getElementById('letter').style.display = 'block';
+      }, 420);
+    }
+  </script>
+</body>
+</html>
