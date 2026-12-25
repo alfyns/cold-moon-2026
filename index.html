@@ -32,7 +32,7 @@
       display: block;
     }
 
-    /* Live Interactive Petals, Lanterns & Touch Burst Canvas */
+    /* Live Interactive Petals & Touch Burst Canvas */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -72,7 +72,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       transition: all 0.3s ease;
     }
     #music-btn.playing {
@@ -81,7 +81,7 @@
       box-shadow: 0 0 18px rgba(244, 114, 182, 0.45);
     }
 
-    /* Clickable Invisible Hitbox over the 3D Moon for Zoom Transition */
+    /* Clickable Hitbox over the 3D Moon */
     #moon-hitbox {
       position: fixed;
       top: 12vh;
@@ -95,7 +95,7 @@
       pointer-events: auto;
     }
 
-    /* Secret Moon Zoom Overlay Page */
+    /* Secret Moon Zoom Portal Page */
     #moon-portal {
       position: fixed;
       inset: 0;
@@ -125,7 +125,7 @@
       border-radius: 28px;
       padding: 34px 26px;
       text-align: center;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 40px rgba(251, 146, 60, 0.2);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(251, 146, 60, 0.2);
     }
     .portal-card h2 {
       font-family: 'Cormorant Garamond', serif;
@@ -400,103 +400,6 @@
     }
     .highlight { color: #fda4af; font-weight: 600; }
 
-    /* Release a Wish Sky Lantern Input */
-    .wish-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(253, 230, 138, 0.35);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      font-size: 0.94rem;
-      outline: none;
-      margin-top: 14px;
-      text-align: center;
-    }
-    .wish-input::placeholder { color: #94a3b8; }
-    #wish-status {
-      font-size: 0.82rem;
-      color: #fde68a;
-      margin-top: 10px;
-      min-height: 18px;
-    }
-
-    /* 3D Envelope / Letter Reveal */
-    .env-container {
-      margin: 22px auto 6px;
-      width: 240px;
-      height: 155px;
-      position: relative;
-      cursor: pointer;
-      perspective: 900px;
-    }
-    .env-body {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #3b1d36 0%, #241328 100%);
-      border: 1px solid rgba(253, 230, 138, 0.45);
-      border-radius: 14px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.6), 0 0 25px rgba(244, 114, 182, 0.25);
-      overflow: hidden;
-    }
-    .env-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 85px;
-      background: linear-gradient(180deg, #522449 0%, #381834 100%);
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      transform-origin: top center;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 3;
-      border-bottom: 1px solid rgba(253, 230, 138, 0.35);
-    }
-    .env-seal {
-      position: absolute;
-      top: 58px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fb7185, #be123c);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      z-index: 4;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
-      transition: opacity 0.3s ease;
-    }
-    .env-container.open .env-flap { transform: rotateX(180deg); z-index: 1; }
-    .env-container.open .env-seal { opacity: 0; }
-    .env-tap-text {
-      position: absolute;
-      bottom: 18px;
-      width: 100%;
-      text-align: center;
-      font-size: 0.75rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #fde68a;
-      z-index: 2;
-    }
-
-    #secret-note {
-      display: none;
-      margin-top: 20px;
-      padding: 20px 18px;
-      background: linear-gradient(145deg, rgba(244, 114, 182, 0.16), rgba(15, 12, 28, 0.65));
-      border-radius: 18px;
-      border: 1px solid rgba(253, 164, 175, 0.4);
-      animation: letterSlide 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    @keyframes letterSlide {
-      from { opacity: 0; transform: translateY(24px) scale(0.92); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
     /* Modern Button */
     .btn {
       background: linear-gradient(135deg, #f59e0b 0%, #f472b6 55%, #c084fc 100%);
@@ -512,6 +415,8 @@
       box-shadow: 0 12px 28px rgba(244, 114, 182, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35);
       transition: transform 0.2s;
       width: 100%;
+      text-decoration: none;
+      display: block;
     }
     .btn:active { transform: scale(0.96); }
 
@@ -703,7 +608,7 @@
     </svg>
   </div>
 
-  <!-- Live Falling Petals, Lanterns & Touch Burst Canvas -->
+  <!-- Live Falling Petals & Touch Burst Canvas -->
   <canvas id="fx-canvas"></canvas>
 
   <div class="content">
@@ -753,14 +658,16 @@
       </div>
     </div>
 
-    <!-- Release a Wish Sky Lantern Card -->
+    <!-- Explore Separate Pages Menu -->
     <div class="card interactive">
-      <div class="card-kicker">Under the Stars</div>
-      <h2>Release a Wish 🏮</h2>
-      <p class="message-text" style="margin-top: 0;">Type a wish for us and watch it float up to the Cold Moon...</p>
-      <input type="text" id="wish-input" class="wish-input" placeholder="Write your wish here..." maxlength="80" />
-      <button class="btn" onclick="releaseWish()">Release to the Sky ✨</button>
-      <div id="wish-status"></div>
+      <div class="card-kicker">Explore More</div>
+      <h2>Step Into Our Sky</h2>
+      <p class="message-text" style="margin-top: 0;">Open each experience on its own full-screen cinematic page:</p>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+        <a href="lanterns.html" class="btn">🏮 Release Sky Lanterns</a>
+        <a href="capsule.html" class="btn" style="background: linear-gradient(135deg, #6366f1 0%, #c084fc 100%);">⏳ 2027 Time Capsule</a>
+        <a href="letter.html" class="btn" style="background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);">💌 Open Sealed Letter</a>
+      </div>
     </div>
 
     <!-- Rosary Card -->
@@ -781,37 +688,6 @@
       </p>
     </div>
 
-    <!-- Time Capsule 2027 Card -->
-    <div class="card interactive">
-      <div class="card-kicker">Locked Time Capsule</div>
-      <h2>Open Next Christmas 2027 ⏳</h2>
-      <p class="message-text" style="margin-top: 0;">A sealed promise waiting for us on December 25, 2027...</p>
-      <div class="counter-grid">
-        <div class="counter-box"><span id="tc-days">0</span><small>Days</small></div>
-        <div class="counter-box"><span id="tc-hours">0</span><small>Hours</small></div>
-        <div class="counter-box"><span id="tc-mins">0</span><small>Mins</small></div>
-        <div class="counter-box"><span id="tc-secs">0</span><small>Secs</small></div>
-      </div>
-    </div>
-
-    <!-- 3D Envelope / Secret Promise Card -->
-    <div class="card interactive">
-      <div class="card-kicker">A Sealed Letter</div>
-      <h2>One Last Thing...</h2>
-      <div class="env-container" id="envelope" onclick="openEnvelope(event)">
-        <div class="env-body"></div>
-        <div class="env-flap"></div>
-        <div class="env-seal">❤️</div>
-        <div class="env-tap-text">Tap to Open</div>
-      </div>
-      <div id="secret-note">
-        <p class="message-text" style="margin-top: 0;">
-          This journey we started on September 8th is the most beautiful beginning of my life. Just like last night's Cold Moon, may our lives always be filled with light and peace. Every Christmas from now on, we will celebrate together just like this.<br><br>
-          <span class="highlight">Love you so much, my dearest Rosemary! ❤️</span>
-        </p>
-      </div>
-    </div>
-
     <footer>
       Made with endless love by Alfy &bull; Cold Moon 2026
     </footer>
@@ -819,14 +695,14 @@
 
   <script>
     // =====================================================
-    // 1. SOFT AMBIENT MUSIC (Web Audio API - No MP3 needed)
+    // 1. SOFT AMBIENT MUSIC (Web Audio API)
     // =====================================================
     let audioCtx = null, isPlaying = false, musicInterval = null;
     const chords = [
-      [261.63, 329.63, 392.00, 493.88], // Cmaj7
-      [220.00, 261.63, 329.63, 392.00], // Am7
-      [174.61, 220.00, 261.63, 329.63], // Fmaj7
-      [196.00, 246.94, 293.66, 392.00]  // G6
+      [261.63, 329.63, 392.00, 493.88],
+      [220.00, 261.63, 329.63, 392.00],
+      [174.61, 220.00, 261.63, 329.63],
+      [196.00, 246.94, 293.66, 392.00]
     ];
     let chordIdx = 0;
 
@@ -907,8 +783,7 @@
       return sprite;
     }
 
-    const haloSprite = createHaloSprite();
-    moonGroup.add(haloSprite);
+    moonGroup.add(createHaloSprite());
 
     textureLoader.load('moon.png', (moonTex) => {
       const moonMat = new THREE.SpriteMaterial({
@@ -922,7 +797,6 @@
     moonGroup.position.set(0, isMobile ? 1.15 : 1.05, 0);
     scene.add(moonGroup);
 
-    // Starfield
     const starsGeo = new THREE.BufferGeometry();
     const starCount = 1500;
     const starPositions = new Float32Array(starCount * 3);
@@ -1002,7 +876,7 @@
     animate3D();
 
     // =====================================================
-    // 3. LIVE PETALS, SPARKLES & SKY LANTERNS ENGINE
+    // 3. LIVE PETALS & SPARKLES ENGINE
     // =====================================================
     const fxCanvas = document.getElementById('fx-canvas');
     const fxCtx = fxCanvas.getContext('2d');
@@ -1031,8 +905,6 @@
     }
 
     const bursts = [];
-    const lanterns = [];
-
     function spawnBurstParticle(x, y, isScroll) {
       const isPetal = Math.random() < 0.6;
       const angle = Math.random() * Math.PI * 2;
@@ -1050,27 +922,6 @@
 
     function createTouchBurst(x, y) {
       for (let i = 0; i < 18; i++) spawnBurstParticle(x, y, false);
-    }
-
-    function releaseWish() {
-      const input = document.getElementById('wish-input');
-      const status = document.getElementById('wish-status');
-      const text = input.value.trim();
-      if (!text) {
-        status.innerText = "Write a wish first! ✨";
-        return;
-      }
-      lanterns.push({
-        x: fxCanvas.width / 2 + (Math.random() - 0.5) * 80,
-        y: fxCanvas.height - 60,
-        vy: -(Math.random() * 1.4 + 1.3),
-        sway: Math.random() * Math.PI * 2,
-        text: text.slice(0, 24),
-        life: 1
-      });
-      createTouchBurst(fxCanvas.width / 2, fxCanvas.height * 0.6);
-      status.innerText = "Your wish is floating up to the Cold Moon! 🏮";
-      input.value = "";
     }
 
     window.addEventListener('pointerdown', (e) => createTouchBurst(e.clientX, e.clientY));
@@ -1098,33 +949,6 @@
         drawPetal(fxCtx, p.x, p.y, p.size, p.rot, p.color, p.opacity);
       }
 
-      // Draw Sky Lanterns
-      for (let i = lanterns.length - 1; i >= 0; i--) {
-        const l = lanterns[i];
-        l.sway += 0.025;
-        l.y += l.vy;
-        l.x += Math.sin(l.sway) * 0.7;
-        if (l.y < -80) { lanterns.splice(i, 1); continue; }
-        fxCtx.save();
-        fxCtx.translate(l.x, l.y);
-        fxCtx.shadowColor = '#fb923c';
-        fxCtx.shadowBlur = 24;
-        const grad = fxCtx.createRadialGradient(0, 4, 2, 0, 0, 22);
-        grad.addColorStop(0, '#fef3c7');
-        grad.addColorStop(0.55, '#fb923c');
-        grad.addColorStop(1, 'rgba(245, 158, 11, 0.25)');
-        fxCtx.fillStyle = grad;
-        fxCtx.beginPath();
-        fxCtx.roundRect(-14, -18, 28, 34, 8);
-        fxCtx.fill();
-        fxCtx.shadowBlur = 0;
-        fxCtx.fillStyle = '#fde68a';
-        fxCtx.font = '11px Plus Jakarta Sans, sans-serif';
-        fxCtx.textAlign = 'center';
-        fxCtx.fillText(l.text, 0, 30);
-        fxCtx.restore();
-      }
-
       for (let i = bursts.length - 1; i >= 0; i--) {
         const b = bursts[i];
         b.x += b.vx; b.y += b.vy; b.vy += 0.04; b.rot += b.rotSpeed; b.life -= b.decay;
@@ -1146,36 +970,17 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.card').forEach(card => observer.observe(card));
 
-    // --- Live Counters (Together Since + Time Capsule 2027) ---
+    // --- Live Counter ---
     const startDate = new Date("September 8, 2026 00:00:00").getTime();
-    const capsuleDate = new Date("December 25, 2027 00:00:00").getTime();
     function updateCounters() {
-      const now = Date.now();
-      const diff = now - startDate;
+      const diff = Date.now() - startDate;
       document.getElementById('days').innerText = Math.floor(diff / 86400000);
       document.getElementById('hours').innerText = Math.floor((diff % 86400000) / 3600000);
       document.getElementById('minutes').innerText = Math.floor((diff % 3600000) / 60000);
       document.getElementById('seconds').innerText = Math.floor((diff % 60000) / 1000);
-
-      const tc = Math.max(0, capsuleDate - now);
-      document.getElementById('tc-days').innerText = Math.floor(tc / 86400000);
-      document.getElementById('tc-hours').innerText = Math.floor((tc % 86400000) / 3600000);
-      document.getElementById('tc-mins').innerText = Math.floor((tc % 3600000) / 60000);
-      document.getElementById('tc-secs').innerText = Math.floor((tc % 60000) / 1000);
     }
     setInterval(updateCounters, 1000);
     updateCounters();
-
-    // --- 3D Envelope Open ---
-    function openEnvelope(e) {
-      document.getElementById('envelope').classList.add('open');
-      setTimeout(() => {
-        const note = document.getElementById('secret-note');
-        note.style.display = 'block';
-        note.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 380);
-      if (e) createTouchBurst(e.clientX, e.clientY);
-    }
 
     // --- 2-Step Lock Logic (Name + Date) ---
     const ALLOWED_NAMES = ["ammu", "rosemary", "rose mary", "alfy", "rosammee"];
