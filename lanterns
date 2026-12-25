@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sky Lanterns &bull; Cold Moon 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #060916 0%, #11152c 42%, #241928 72%, #0a0912 100%);
+      color: #f8fafc;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Fullscreen Cinematic Canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Distant Cold Moon with Cinematic Halo */
+    .moon-wrap {
+      position: fixed;
+      top: 7vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 130px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .moon-glow {
+      position: absolute;
+      inset: -65px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 146, 60, 0.35) 0%, rgba(244, 114, 182, 0.14) 45%, transparent 72%);
+      animation: moonPulse 5s ease-in-out infinite alternate;
+    }
+    .moon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      opacity: 0.9;
+    }
+    @keyframes moonPulse {
+      from { transform: scale(0.95); opacity: 0.75; }
+      to { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Subtle Lake Reflection Line at Bottom */
+    .lake-horizon {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 20vh;
+      background: linear-gradient(180deg, rgba(10, 9, 18, 0.85) 0%, rgba(16, 12, 24, 0.96) 100%);
+      border-top: 1px solid rgba(253, 230, 138, 0.18);
+      z-index: 2;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Top Navigation */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-btn {
+      text-decoration: none;
+      color: #fde68a;
+      background: rgba(15, 12, 26, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(253, 230, 138, 0.32);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+    .back-btn:active { transform: scale(0.95); }
+    .wish-count {
+      font-size: 0.75rem;
+      color: #fda4af;
+      background: rgba(15, 12, 26, 0.65);
+      border: 1px solid rgba(253, 164, 175, 0.3);
+      padding: 7px 14px;
+      border-radius: 50px;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Floating Glass Input Panel at Bottom */
+    .control-panel {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      z-index: 20;
+      background: linear-gradient(160deg, rgba(22, 16, 30, 0.78) 0%, rgba(10, 8, 16, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(253, 230, 138, 0.32);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+      text-align: center;
+    }
+    .control-panel h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+    .control-panel p {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .wish-input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .wish-input::placeholder { color: #94a3b8; }
+    .launch-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #fb7185 100%);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 0 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+      white-space: nowrap;
+    }
+    .launch-btn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+
+  <div class="moon-wrap">
+    <div class="moon-glow"></div>
+    <img src="moon.png" alt="Cold Moon" onerror="this.style.display='none'">
+  </div>
+
+  <canvas id="sky-canvas"></canvas>
+  <div class="lake-horizon"></div>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-btn">&larr; Home</a>
+    <div class="wish-count">Lanterns: <span id="l-count">0</span></div>
+  </div>
+
+  <div class="control-panel">
+    <h1>Release a Sky Lantern</h1>
+    <p>Make a wish for us and watch it rise toward the Cold Moon</p>
+    <div class="input-row">
+      <input type="text" id="wish-text" class="wish-input" placeholder="Type your wish..." maxlength="36" />
+      <button class="launch-btn" onclick="launchUserLantern()">Release</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, launchedCount = 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Twinkling stars
+    const stars = Array.from({ length: 140 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h * 0.78,
+      r: Math.random() * 1.6 + 0.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.025 + 0.01
+    }));
+
+    // Floating sparks from lanterns
+    const sparks = [];
+
+    // Sky Lanterns array
+    const lanterns = [];
+
+    function createLantern(text = "", isUser = false) {
+      const scale = isUser ? 1.15 : (Math.random() * 0.45 + 0.35);
+      lanterns.push({
+        x: isUser ? w / 2 + (Math.random() - 0.5) * 60 : Math.random() * w,
+        y: isUser ? h - 150 : Math.random() * h * 0.85,
+        vy: isUser ? -(Math.random() * 0.7 + 0.85) : -(Math.random() * 0.4 + 0.25),
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: Math.random() * 0.018 + 0.008,
+        scale,
+        text,
+        isUser,
+        flicker: Math.random() * Math.PI * 2,
+        opacity: isUser ? 1 : (0.55 + scale * 0.45)
+      });
+    }
+
+    // Spawn ambient distant lanterns for cinematic depth
+    for (let i = 0; i < 16; i++) createLantern("", false);
+
+    function launchUserLantern() {
+      const input = document.getElementById('wish-text');
+      const wish = input.value.trim() || "Forever with you";
+      createLantern(wish, true);
+      launchedCount++;
+      document.getElementById('l-count').innerText = launchedCount;
+      input.value = "";
+    }
+
+    document.getElementById('wish-text').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') launchUserLantern();
+    });
+
+    function drawLantern(l) {
+      ctx.save();
+      ctx.translate(l.x, l.y);
+      const s = l.scale;
+      const flick = 0.88 + Math.sin(l.flicker) * 0.12;
+      ctx.globalAlpha = l.opacity;
+
+      // Outer cinematic warm aura
+      const aura = ctx.createRadialGradient(0, 0, 2 * s, 0, 0, 48 * s);
+      aura.addColorStop(0, `rgba(255, 214, 120, ${0.42 * flick})`);
+      aura.addColorStop(0.45, `rgba(251, 146, 60, ${0.18 * flick})`);
+      aura.addColorStop(1, 'rgba(251, 146, 60, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 0, 48 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lantern paper body (tapered trapezoid)
+      const bodyGrad = ctx.createLinearGradient(0, -24 * s, 0, 18 * s);
+      bodyGrad.addColorStop(0, '#c2410c');
+      bodyGrad.addColorStop(0.45, '#f97316');
+      bodyGrad.addColorStop(0.85, '#fde68a');
+      bodyGrad.addColorStop(1, '#ffffff');
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.moveTo(-14 * s, -22 * s);
+      ctx.quadraticCurveTo(0, -27 * s, 14 * s, -22 * s);
+      ctx.lineTo(10 * s, 16 * s);
+      ctx.quadraticCurveTo(0, 20 * s, -10 * s, 16 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      // Inner bright flame core
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(0, 13 * s, 5 * s * flick, 4 * s * flick, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Wish text under user's lantern
+      if (l.isUser && l.text) {
+        ctx.shadowColor = 'rgba(0,0,0,0.9)';
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = '600 13px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(l.text, 0, 38 * s);
+      }
+      ctx.restore();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw stars
+      for (const st of stars) {
+        st.phase += st.speed;
+        const a = 0.35 + Math.sin(st.phase) * 0.4;
+        ctx.fillStyle = `rgba(255, 248, 220, ${Math.max(0.1, a)})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw lanterns
+      for (let i = lanterns.length - 1; i >= 0; i--) {
+        const l = lanterns[i];
+        l.swayPhase += l.swaySpeed;
+        l.flicker += 0.14;
+        l.y += l.vy;
+        l.x += Math.sin(l.swayPhase) * 0.45;
+
+        // Subtle shrinking as user lantern floats far away
+        if (l.isUser && l.y < h * 0.65 && l.scale > 0.35) {
+          l.scale -= 0.0009;
+        }
+
+        // Emit soft ember sparks from rising user lanterns
+        if (l.isUser && Math.random() < 0.25) {
+          sparks.push({
+            x: l.x + (Math.random() - 0.5) * 10,
+            y: l.y + 18 * l.scale,
+            vy: Math.random() * 0.8 + 0.3,
+            vx: (Math.random() - 0.5) * 0.5,
+            life: 1
+          });
+        }
+
+        drawLantern(l);
+
+        // Respawn ambient lanterns, remove far-off user lanterns
+        if (l.y < -80) {
+          if (l.isUser) {
+            lanterns.splice(i, 1);
+          } else {
+            l.y = h - 110;
+            l.x = Math.random() * w;
+          }
+        }
+      }
+
+      // Draw ember sparks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= 0.025;
+        if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(253, 230, 138, ${sp.life})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    animate();
+  </script>
+</body>
+</html>
