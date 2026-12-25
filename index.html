@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cold Moon 2026 &bull; A Celestial Tribute</title>
+  <title>Cold Moon 2026 &bull; For Rosemary</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
@@ -16,39 +16,95 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #10172a 0%, #060913 55%, #03040a 100%);
+      background: radial-gradient(circle at 50% 0%, #1c120d 0%, #0d0814 52%, #040308 100%);
       color: #f8fafc;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* 3D Canvas Background */
+    /* 3D Moon & Stars Canvas */
     #bg-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
       z-index: 0;
       display: block;
     }
 
-    /* Soft Vignette for Contrast & Depth */
+    /* Live Interactive Petals & Touch Burst Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 3;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Soft Cinematic Vignette */
     .vignette {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, transparent 40%, rgba(2, 4, 10, 0.72) 100%);
+      background: radial-gradient(circle at 50% 35%, transparent 30%, rgba(4, 3, 10, 0.72) 100%);
       pointer-events: none;
       z-index: 1;
+    }
+
+    /* Misty Pine Forest Parallax Layer */
+    .forest-layer {
+      position: fixed;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 220px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.45;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(167, 139, 250, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse at 15% 100%, rgba(251, 146, 60, 0.12) 0%, transparent 55%);
+      transition: transform 0.1s linear;
+    }
+
+    .forest-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 170px;
+      fill: #07060d;
+      opacity: 0.92;
+    }
+
+    /* Pure Code Glowing Floral Border */
+    .code-flowers {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 820px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: transform 0.12s ease-out;
+    }
+
+    .code-flowers svg {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     /* Foreground Content */
     .content {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       max-width: 520px;
       margin: 0 auto;
-      padding: 0 18px 90px;
+      padding: 0 18px 130px;
       text-align: center;
       pointer-events: none;
     }
@@ -57,14 +113,14 @@
       pointer-events: auto;
     }
 
-    /* Hero Section - Moon sits cleanly above title */
+    /* Hero Section */
     .hero {
-      min-height: 82vh;
+      min-height: 85vh;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding-bottom: 42px;
+      padding-bottom: 48px;
       position: relative;
     }
 
@@ -72,26 +128,26 @@
       display: inline-block;
       padding: 6px 16px;
       border-radius: 50px;
-      background: rgba(255, 209, 220, 0.12);
-      border: 1px solid rgba(255, 209, 220, 0.35);
+      background: rgba(253, 230, 138, 0.12);
+      border: 1px solid rgba(253, 230, 138, 0.35);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       font-size: 0.72rem;
       letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: #ffd1dc;
+      color: #fde68a;
       margin-bottom: 14px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
     }
 
     .hero-title-wrap {
-      padding: 18px 22px;
-      border-radius: 24px;
-      background: linear-gradient(180deg, rgba(6, 9, 19, 0.15) 0%, rgba(6, 9, 19, 0.65) 100%);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      padding: 20px 26px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(15, 10, 18, 0.28) 0%, rgba(12, 8, 16, 0.76) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(253, 164, 175, 0.22);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.58);
     }
 
     .hero h1 {
@@ -100,7 +156,7 @@
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #ffffff 0%, #ffe4e6 45%, #fda4af 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #fef3c7 45%, #fda4af 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.95));
@@ -108,28 +164,37 @@
 
     .hero h1 .script-name {
       font-family: 'Dancing Script', cursive;
-      font-size: 3.35rem;
+      font-size: 3.45rem;
       display: block;
       margin-top: 2px;
-      background: linear-gradient(135deg, #ffe4b5 0%, #ff9eb5 55%, #ff6b93 100%);
+      background: linear-gradient(135deg, #fde68a 0%, #fda4af 50%, #c084fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 20px rgba(255, 107, 147, 0.55));
+      filter: drop-shadow(0 4px 22px rgba(244, 114, 182, 0.55));
     }
 
     .hero p {
       font-size: 0.9rem;
-      color: #cbd5e1;
+      color: #f1f5f9;
       margin-top: 10px;
       letter-spacing: 0.8px;
       font-weight: 400;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
+    .tap-hint {
+      margin-top: 10px;
+      font-size: 0.68rem;
+      color: #fda4af;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
     .scroll-hint {
-      margin-top: 24px;
+      margin-top: 22px;
       font-size: 0.7rem;
-      color: #94a3b8;
+      color: #cbd5e1;
       text-transform: uppercase;
       letter-spacing: 2.5px;
       display: flex;
@@ -142,7 +207,7 @@
     .scroll-line {
       width: 1px;
       height: 26px;
-      background: linear-gradient(to bottom, #ffd1dc, transparent);
+      background: linear-gradient(to bottom, #fda4af, transparent);
     }
 
     @keyframes floatHint {
@@ -150,25 +215,25 @@
       50% { transform: translateY(6px); opacity: 1; }
     }
 
-    /* Modern High-Graphics Glass Cards */
+    /* Modern Glass Cards */
     .card {
-      background: linear-gradient(160deg, rgba(17, 24, 39, 0.72) 0%, rgba(10, 14, 26, 0.82) 100%);
+      background: linear-gradient(160deg, rgba(22, 16, 28, 0.72) 0%, rgba(10, 8, 16, 0.84) 100%);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-top: 1px solid rgba(255, 228, 181, 0.32);
+      border-top: 1px solid rgba(253, 164, 175, 0.35);
       border-radius: 26px;
       padding: 30px 22px;
       margin: 26px 0;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     .card-kicker {
@@ -184,7 +249,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.15rem;
       font-weight: 700;
-      background: linear-gradient(135deg, #fff7ed 0%, #fde68a 100%);
+      background: linear-gradient(135deg, #fff7ed 0%, #fde68a 60%, #fda4af 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 10px;
@@ -199,10 +264,10 @@
     }
 
     .counter-box {
-      background: linear-gradient(180deg, rgba(255, 209, 220, 0.1) 0%, rgba(255, 209, 220, 0.03) 100%);
+      background: linear-gradient(180deg, rgba(244, 114, 182, 0.14) 0%, rgba(167, 139, 250, 0.04) 100%);
       border-radius: 16px;
       padding: 14px 4px;
-      border: 1px solid rgba(255, 209, 220, 0.22);
+      border: 1px solid rgba(253, 164, 175, 0.25);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
@@ -217,7 +282,7 @@
 
     .counter-box small {
       font-size: 0.62rem;
-      color: #fda4af;
+      color: #fde68a;
       text-transform: uppercase;
       letter-spacing: 1px;
       font-weight: 600;
@@ -235,7 +300,7 @@
       background: rgba(255, 255, 255, 0.04);
       padding: 14px 10px;
       border-radius: 16px;
-      border: 1px solid rgba(253, 230, 138, 0.2);
+      border: 1px solid rgba(253, 230, 138, 0.22);
       font-size: 0.78rem;
       color: #cbd5e1;
     }
@@ -255,8 +320,8 @@
       margin: 18px auto;
       border-radius: 20px;
       padding: 3px;
-      background: linear-gradient(135deg, #fde68a 0%, #fda4af 50%, #38bdf8 100%);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(253, 164, 175, 0.22);
+      background: linear-gradient(135deg, #fde68a 0%, #fda4af 50%, #c084fc 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(244, 114, 182, 0.28);
     }
 
     .rosary-img {
@@ -281,7 +346,7 @@
       background: rgba(255, 255, 255, 0.03);
       border-radius: 0 12px 12px 0;
       font-style: italic;
-      color: #ffe4e6;
+      color: #fef3c7;
       font-size: 0.92rem;
       line-height: 1.65;
     }
@@ -293,7 +358,7 @@
 
     /* Modern Button */
     .btn {
-      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 50%, #e11d48 100%);
+      background: linear-gradient(135deg, #f59e0b 0%, #f472b6 55%, #c084fc 100%);
       color: #ffffff;
       border: none;
       padding: 15px 30px;
@@ -303,7 +368,7 @@
       margin-top: 14px;
       font-weight: 600;
       letter-spacing: 0.4px;
-      box-shadow: 0 12px 28px rgba(244, 63, 94, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 12px 28px rgba(244, 114, 182, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35);
       transition: transform 0.2s, box-shadow 0.2s;
       width: 100%;
     }
@@ -316,9 +381,9 @@
       display: none;
       margin-top: 20px;
       padding: 20px 18px;
-      background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), rgba(15, 23, 42, 0.5));
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.16), rgba(15, 12, 28, 0.6));
       border-radius: 18px;
-      border: 1px solid rgba(253, 164, 175, 0.35);
+      border: 1px solid rgba(253, 164, 175, 0.4);
       animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
@@ -330,8 +395,104 @@
     footer {
       margin-top: 34px;
       font-size: 0.78rem;
-      color: #64748b;
+      color: #cbd5e1;
       letter-spacing: 0.6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    /* 2-Step Glassmorphism Password Lock Screen */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 30%, #1c120d 0%, #09060e 70%, #030206 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      background: linear-gradient(160deg, rgba(28, 18, 34, 0.85) 0%, rgba(12, 9, 20, 0.92) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(253, 164, 175, 0.3);
+      border-top: 1px solid rgba(253, 230, 138, 0.45);
+      border-radius: 28px;
+      padding: 36px 26px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .lock-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .lock-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      background: linear-gradient(135deg, #fff7ed 0%, #fde68a 55%, #fda4af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .lock-hint {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 1.05rem;
+      text-align: center;
+      letter-spacing: 1px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .lock-input::placeholder {
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    .lock-input:focus {
+      border-color: #fde68a;
+      box-shadow: 0 0 18px rgba(253, 230, 138, 0.25);
+    }
+
+    #lock-error {
+      color: #fb7185;
+      font-size: 0.82rem;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    .shake {
+      animation: shakeAnim 0.38s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
     }
 
     @media (max-width: 480px) {
@@ -342,8 +503,102 @@
 </head>
 <body>
 
+  <!-- 2-Step Lock Screen -->
+  <div id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-icon" id="lock-icon">🌙</div>
+      <h2 id="lock-title">For Someone Special</h2>
+      <p class="lock-hint" id="lock-hint">What is your name? ✨</p>
+
+      <!-- Step 1: Name -->
+      <div id="step-name">
+        <input type="text" id="lock-input" class="lock-input" placeholder="Enter name..." autocomplete="off" />
+        <button class="btn" style="margin-top: 4px;" onclick="checkName()">Next &rarr;</button>
+      </div>
+
+      <!-- Step 2: Special Date -->
+      <div id="step-date" style="display: none;">
+        <input type="date" id="date-input" class="lock-input" style="color-scheme: dark;" />
+        <button class="btn" style="margin-top: 4px;" onclick="checkDate()">Unlock ✨</button>
+      </div>
+
+      <div id="lock-error"></div>
+    </div>
+  </div>
+
+  <!-- 3D Moon Canvas -->
   <canvas id="bg-canvas"></canvas>
   <div class="vignette"></div>
+
+  <!-- Misty Pine Forest Silhouette Layer -->
+  <div class="forest-layer" id="forest-layer">
+    <svg class="forest-svg" viewBox="0 0 1200 180" preserveAspectRatio="none">
+      <path d="M0,180 L0,120 L25,85 L45,125 L70,65 L95,120 L125,95 L150,130 L180,45 L210,125 L245,90 L275,135 L310,70 L340,120 L380,100 L410,135 L460,55 L495,130 L535,105 L565,140 L620,90 L660,135 L700,60 L740,125 L780,95 L815,130 L860,40 L895,120 L930,85 L965,128 L1010,70 L1045,125 L1085,95 L1120,130 L1155,60 L1200,115 L1200,180 Z" />
+    </svg>
+  </div>
+
+  <!-- Pure Code Glowing Floral Border -->
+  <div class="code-flowers" id="floral-bottom">
+    <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="fg1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff1f2" />
+          <stop offset="45%" stop-color="#f9a8d4" />
+          <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="fg2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f5f3ff" />
+          <stop offset="45%" stop-color="#d8b4fe" />
+          <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+        </radialGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="120" cy="210" rx="180" ry="90" fill="url(#fg1)" opacity="0.55" />
+      <ellipse cx="680" cy="210" rx="180" ry="90" fill="url(#fg1)" opacity="0.55" />
+      <ellipse cx="400" cy="225" rx="260" ry="70" fill="url(#fg2)" opacity="0.35" />
+      <g filter="url(#glow)" transform="translate(80,175)">
+        <circle cx="0" cy="-22" r="22" fill="#f9a8d4" opacity="0.85" />
+        <circle cx="21" cy="-7" r="22" fill="#fbcfe8" opacity="0.85" />
+        <circle cx="13" cy="18" r="22" fill="#f472b6" opacity="0.85" />
+        <circle cx="-13" cy="18" r="22" fill="#f472b6" opacity="0.85" />
+        <circle cx="-21" cy="-7" r="22" fill="#fbcfe8" opacity="0.85" />
+        <circle cx="0" cy="0" r="10" fill="#fde68a" />
+      </g>
+      <g filter="url(#glow)" transform="translate(155,195) scale(0.72)">
+        <circle cx="0" cy="-22" r="22" fill="#d8b4fe" opacity="0.8" />
+        <circle cx="21" cy="-7" r="22" fill="#e9d5ff" opacity="0.8" />
+        <circle cx="13" cy="18" r="22" fill="#c084fc" opacity="0.8" />
+        <circle cx="-13" cy="18" r="22" fill="#c084fc" opacity="0.8" />
+        <circle cx="-21" cy="-7" r="22" fill="#e9d5ff" opacity="0.8" />
+        <circle cx="0" cy="0" r="10" fill="#fef3c7" />
+      </g>
+      <g filter="url(#glow)" transform="translate(720,175)">
+        <circle cx="0" cy="-22" r="22" fill="#f9a8d4" opacity="0.85" />
+        <circle cx="21" cy="-7" r="22" fill="#fbcfe8" opacity="0.85" />
+        <circle cx="13" cy="18" r="22" fill="#f472b6" opacity="0.85" />
+        <circle cx="-13" cy="18" r="22" fill="#f472b6" opacity="0.85" />
+        <circle cx="-21" cy="-7" r="22" fill="#fbcfe8" opacity="0.85" />
+        <circle cx="0" cy="0" r="10" fill="#fde68a" />
+      </g>
+      <g filter="url(#glow)" transform="translate(645,195) scale(0.72)">
+        <circle cx="0" cy="-22" r="22" fill="#d8b4fe" opacity="0.8" />
+        <circle cx="21" cy="-7" r="22" fill="#e9d5ff" opacity="0.8" />
+        <circle cx="13" cy="18" r="22" fill="#c084fc" opacity="0.8" />
+        <circle cx="-13" cy="18" r="22" fill="#c084fc" opacity="0.8" />
+        <circle cx="-21" cy="-7" r="22" fill="#e9d5ff" opacity="0.8" />
+        <circle cx="0" cy="0" r="10" fill="#fef3c7" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Live Falling Petals & Touch Burst Canvas -->
+  <canvas id="fx-canvas"></canvas>
 
   <div class="content">
     <!-- Hero Section -->
@@ -352,9 +607,10 @@
       <div class="hero-title-wrap interactive">
         <h1>
           Merry Christmas,
-          <span class="script-name">Rosammee</span>
+          <span class="script-name">Rosemary</span>
         </h1>
         <p>Under the Cold Moon, my heart found its home ✨</p>
+        <div class="tap-hint">Tap anywhere for petals &amp; sparkles</div>
       </div>
       <div class="scroll-hint">
         <span>Scroll to explore</span>
@@ -391,18 +647,18 @@
       </div>
     </div>
 
-    <!-- Handmade Rosary Card -->
+    <!-- Rosary Card -->
     <div class="card interactive">
       <div class="card-kicker">Priceless Treasure</div>
       <h2>The Gift of Your Prayers</h2>
       <div class="rosary-wrapper" id="rosary-wrap">
-        <img src="rosary.jpeg" alt="Handmade Rosary" class="rosary-img" onerror="document.getElementById('rosary-wrap').style.display='none'">
+        <img src="rosary.jpeg" alt="Rosary Gift" class="rosary-img" onerror="document.getElementById('rosary-wrap').style.display='none'">
       </div>
       <p class="message-text">
         Thank you for bringing me back to life when I was at my worst. This gift you gave me on Christmas night is truly priceless in my life.
       </p>
       <p class="message-text">
-        Every knot of this rosary you crafted with your own hands holds a piece of your heart, your patience, your love, and your prayers to keep me closer to God. Thank you for loving me enough to pray for me... I will forever cherish this blessing, and you!
+        This rosary holds a piece of your heart, your care, your love, and your prayers to keep me closer to God. Thank you for loving me enough to pray for me... I will forever cherish this blessing, and you!
       </p>
       <p class="message-text highlight" style="font-size: 1.08rem; margin-top: 16px;">
         I truly respect you. 💞
@@ -413,11 +669,11 @@
     <div class="card interactive">
       <div class="card-kicker">A Note for You</div>
       <h2>One Last Thing...</h2>
-      <button class="btn" onclick="revealNote()">Tap to Read My Promise</button>
+      <button class="btn" onclick="revealNote(event)">Tap to Read My Promise</button>
       <div id="secret-note">
         <p class="message-text" style="margin-top: 0;">
-          നമ്മൾ സെപ്റ്റംബർ 8-ന് തുടങ്ങിയ ഈ യാത്ര എന്റെ ജീവിതത്തിലെ ഏറ്റവും മനോഹരമായ തുടക്കമാണ്. ഇന്നലത്തെ കോൾഡ് മൂൺ പോലെ നമ്മുടെ ജീവിതത്തിലും എന്നും വെളിച്ചവും സമാധാനവും ഉണ്ടാകട്ടെ. ഇനിയുള്ള എല്ലാ ക്രിസ്മസും ഇതുപോലെ നമ്മൾ ഒരുമിച്ച് തന്നെ ആഘോഷിക്കും.<br><br>
-          <span class="highlight">Love you so much, my dearest Rosammee! ❤️</span>
+          This journey we started on September 8th is the most beautiful beginning of my life. Just like last night's Cold Moon, may our lives always be filled with light and peace. Every Christmas from now on, we will celebrate together just like this.<br><br>
+          <span class="highlight">Love you so much, my dearest Rosemary! ❤️</span>
         </p>
       </div>
     </div>
@@ -428,7 +684,9 @@
   </div>
 
   <script>
-    // --- HIGH-GRAPHICS 3D CELESTIAL SCENE (Three.js) ---
+    // =====================================================
+    // 1. 3D CELESTIAL MOON SCENE (Three.js)
+    // =====================================================
     const canvas = document.getElementById('bg-canvas');
     const scene = new THREE.Scene();
 
@@ -438,82 +696,23 @@
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.95;
 
-    // Balanced Realistic Lighting (Prevents white blowout)
-    const ambientLight = new THREE.AmbientLight(0x1e293b, 0.75);
-    scene.add(ambientLight);
+    const isMobile = window.innerWidth < 600;
+    const moonRadius = isMobile ? 1.05 : 1.18;
 
-    const sunLight = new THREE.DirectionalLight(0xfff1d6, 1.35);
-    sunLight.position.set(5, 3, 4);
-    scene.add(sunLight);
+    const moonGroup = new THREE.Group();
+    const textureLoader = new THREE.TextureLoader();
 
-    const coolRim = new THREE.PointLight(0x93c5fd, 1.1, 20);
-    coolRim.position.set(-4, 2, -2);
-    scene.add(coolRim);
-
-    const roseRim = new THREE.PointLight(0xfda4af, 0.9, 18);
-    roseRim.position.set(-3, -2, 3);
-    scene.add(roseRim);
-
-    // High-Detail Procedural Moon Texture
-    function createMoonCanvas() {
-      const size = 1024;
-      const c = document.createElement('canvas');
-      c.width = size;
-      c.height = size;
-      const ctx = c.getContext('2d');
-
-      // Realistic silver-champagne lunar tone (darker so craters pop)
-      ctx.fillStyle = '#aeb5c2';
-      ctx.fillRect(0, 0, size, size);
-
-      // Lunar maria (dark basalt plains)
-      for (let i = 0; i < 60; i++) {
-        const x = Math.random() * size;
-        const y = Math.random() * size;
-        const r = Math.random() * 140 + 35;
-        const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
-        grad.addColorStop(0, 'rgba(65, 72, 86, 0.42)');
-        grad.addColorStop(1, 'rgba(65, 72, 86, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Detailed Craters
-      for (let i = 0; i < 240; i++) {
-        const x = Math.random() * size;
-        const y = Math.random() * size;
-        const r = Math.random() * 20 + 2;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(45, 50, 62, ${Math.random() * 0.35 + 0.1})`;
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(x - r * 0.15, y - r * 0.15, r * 0.85, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(226, 232, 240, ${Math.random() * 0.25})`;
-        ctx.lineWidth = Math.max(1, r * 0.1);
-        ctx.stroke();
-      }
-
-      return new THREE.CanvasTexture(c);
-    }
-
-    // Soft Additive Glow Sprite (Replaces the harsh dark ring!)
-    function createGlowSprite() {
+    function createHaloSprite() {
       const size = 512;
       const c = document.createElement('canvas');
       c.width = size;
       c.height = size;
       const ctx = c.getContext('2d');
-      const grad = ctx.createRadialGradient(size/2, size/2, size*0.16, size/2, size/2, size*0.5);
-      grad.addColorStop(0, 'rgba(255, 228, 196, 0.45)');
-      grad.addColorStop(0.4, 'rgba(253, 164, 175, 0.16)');
-      grad.addColorStop(0.7, 'rgba(147, 197, 253, 0.05)');
+      const grad = ctx.createRadialGradient(size / 2, size / 2, size * 0.14, size / 2, size / 2, size * 0.5);
+      grad.addColorStop(0, 'rgba(251, 146, 60, 0.45)');
+      grad.addColorStop(0.35, 'rgba(244, 114, 182, 0.22)');
+      grad.addColorStop(0.65, 'rgba(192, 132, 252, 0.10)');
       grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, size, size);
@@ -525,123 +724,90 @@
         depthWrite: false
       });
       const sprite = new THREE.Sprite(mat);
-      sprite.scale.set(5.2, 5.2, 1);
+      sprite.scale.set(moonRadius * 4.6, moonRadius * 4.6, 1);
       return sprite;
     }
 
-    const moonTexture = createMoonCanvas();
-    const isMobile = window.innerWidth < 600;
-    const moonRadius = isMobile ? 1.05 : 1.15;
+    moonGroup.add(createHaloSprite());
 
-    const moonGroup = new THREE.Group();
-    const moonGeo = new THREE.SphereGeometry(moonRadius, 64, 64);
-    const moonMat = new THREE.MeshStandardMaterial({
-      map: moonTexture,
-      bumpMap: moonTexture,
-      bumpScale: 0.045,
-      roughness: 0.9,
-      metalness: 0.05
+    textureLoader.load('moon.jpg', (moonTex) => {
+      const moonMat = new THREE.SpriteMaterial({
+        map: moonTex,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const moonSprite = new THREE.Sprite(moonMat);
+      moonSprite.scale.set(moonRadius * 2.55, moonRadius * 2.55, 1);
+      moonGroup.add(moonSprite);
     });
-    const moon = new THREE.Mesh(moonGeo, moonMat);
-    moonGroup.add(moon);
-    moonGroup.add(createGlowSprite());
 
-    // Position Moon high & centered above the hero title
     moonGroup.position.set(0, isMobile ? 1.15 : 1.05, 0);
     scene.add(moonGroup);
 
-    // Subtle Celestial Ring around Moon
-    const ringGeo = new THREE.RingGeometry(moonRadius * 1.48, moonRadius * 1.5, 96);
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xfde68a,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.14
-    });
-    const orbitRing = new THREE.Mesh(ringGeo, ringMat);
-    orbitRing.rotation.x = Math.PI / 2.6;
-    orbitRing.rotation.y = Math.PI / 8;
-    moonGroup.add(orbitRing);
-
-    // Deep 3D Starfield
+    // Starfield
     const starsGeo = new THREE.BufferGeometry();
     const starCount = 1500;
     const starPositions = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount * 3; i++) {
-      starPositions[i] = (Math.random() - 0.5) * 40;
+      starPositions[i] = (Math.random() - 0.5) * 42;
     }
     starsGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
     const starsMat = new THREE.PointsMaterial({
-      color: 0xe2e8f0,
-      size: 0.045,
-      transparent: true,
-      opacity: 0.85
+      color: 0xfef3c7, size: 0.045, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending
     });
     const starField = new THREE.Points(starsGeo, starsMat);
     scene.add(starField);
 
-    // Floating Rose-Gold Stardust
-    const dustGeo = new THREE.BufferGeometry();
-    const dustCount = 200;
-    const dustPos = new Float32Array(dustCount * 3);
-    for (let i = 0; i < dustCount * 3; i++) {
-      dustPos[i] = (Math.random() - 0.5) * 16;
-    }
-    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-    const dustMat = new THREE.PointsMaterial({
-      color: 0xfda4af,
-      size: 0.06,
-      transparent: true,
-      opacity: 0.55
-    });
-    const roseDust = new THREE.Points(dustGeo, dustMat);
-    scene.add(roseDust);
+    let targetX = 0, targetY = 0, scrollY = 0, lastScrollY = 0;
+    const forestLayer = document.getElementById('forest-layer');
+    const floralBottom = document.getElementById('floral-bottom');
 
-    // Shooting Star
-    const shootGeo = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, 0, 0),
-      new THREE.Vector3(-1.4, 0.5, 0)
-    ]);
-    const shootMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
-    const shootingStar = new THREE.Line(shootGeo, shootMat);
-    scene.add(shootingStar);
-    let shootTimer = 0;
+    window.addEventListener('scroll', () => {
+      scrollY = window.scrollY;
+      const scrollDelta = scrollY - lastScrollY;
+      lastScrollY = scrollY;
 
-    // Interactive Parallax
-    let targetX = 0, targetY = 0, scrollY = 0;
-    window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+      if (Math.abs(scrollDelta) > 4) {
+        const count = Math.min(4, Math.floor(Math.abs(scrollDelta) / 8));
+        for (let i = 0; i < count; i++) {
+          spawnBurstParticle(
+            Math.random() * fxCanvas.width,
+            scrollDelta > 0 ? fxCanvas.height - 20 : 20,
+            true
+          );
+        }
+      }
+
+      const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
+      const frac = scrollY / maxScroll;
+      forestLayer.style.transform = `translateY(${frac * 28}px) scale(${1 + frac * 0.06})`;
+      floralBottom.style.transform = `translateX(-50%) translateY(${frac * 18}px) scale(${1 + frac * 0.08})`;
+    }, { passive: true });
+
     window.addEventListener('touchmove', (e) => {
       if (e.touches.length > 0) {
-        targetX = (e.touches[0].clientX / window.innerWidth - 0.5) * 0.7;
-        targetY = (e.touches[0].clientY / window.innerHeight - 0.5) * 0.7;
+        const tx = e.touches[0].clientX;
+        const ty = e.touches[0].clientY;
+        targetX = (tx / window.innerWidth - 0.5) * 0.75;
+        targetY = (ty / window.innerHeight - 0.5) * 0.75;
+        if (Math.random() < 0.45) spawnBurstParticle(tx, ty, false);
       }
     }, { passive: true });
+
     window.addEventListener('mousemove', (e) => {
-      targetX = (e.clientX / window.innerWidth - 0.5) * 0.5;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+      targetX = (e.clientX / window.innerWidth - 0.5) * 0.55;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 0.55;
+      if (Math.random() < 0.28) spawnBurstParticle(e.clientX, e.clientY, false);
     });
 
-    // Animation Loop
-    function animate() {
-      requestAnimationFrame(animate);
-
-      moon.rotation.y += 0.002;
-      orbitRing.rotation.z += 0.0012;
+    let time = 0;
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      time += 0.01;
+      moonGroup.scale.setScalar(1 + Math.sin(time * 0.9) * 0.02);
       starField.rotation.y += 0.00025;
-      roseDust.rotation.y -= 0.0006;
 
-      // Occasional Shooting Star
-      shootTimer += 0.016;
-      if (shootTimer > 4.5 && shootTimer < 5.5) {
-        const p = shootTimer - 4.5;
-        shootingStar.position.set(6 - p * 12, 4 - p * 5, -5);
-        shootMat.opacity = Math.sin(p * Math.PI) * 0.85;
-      } else if (shootTimer >= 5.5) {
-        shootMat.opacity = 0;
-        shootTimer = Math.random() * -3;
-      }
-
-      // Smooth Scroll Depth
       const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
       const scrollFrac = scrollY / maxScroll;
       moonGroup.position.y = (isMobile ? 1.15 : 1.05) - scrollFrac * 1.6;
@@ -650,26 +816,144 @@
       camera.position.x += (targetX - camera.position.x) * 0.05;
       camera.position.y += (-targetY - camera.position.y) * 0.05;
       camera.lookAt(0, 0, 0);
-
       renderer.render(scene, camera);
     }
-    animate();
+    animate3D();
 
-    window.addEventListener('resize', () => {
+    // =====================================================
+    // 2. LIVE INTERACTIVE PETALS & SPARKLES ENGINE
+    // =====================================================
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    resizeFx();
+    window.addEventListener('resize', resizeFx);
+
+    const petalColors = ['#fbcfe8', '#f9a8d4', '#f472b6', '#e9d5ff', '#d8b4fe', '#c084fc', '#fde68a'];
+
+    const petals = [];
+    const petalCount = isMobile ? 28 : 44;
+    for (let i = 0; i < petalCount; i++) {
+      petals.push({
+        x: Math.random() * fxCanvas.width,
+        y: Math.random() * fxCanvas.height,
+        size: Math.random() * 7 + 4.5,
+        speedY: Math.random() * 1.1 + 0.45,
+        speedX: Math.random() * 0.8 - 0.4,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.035,
+        swayPhase: Math.random() * Math.PI * 2,
+        color: petalColors[Math.floor(Math.random() * (petalColors.length - 1))],
+        opacity: Math.random() * 0.55 + 0.35
+      });
+    }
+
+    const bursts = [];
+    function spawnBurstParticle(x, y, isScroll) {
+      const isPetal = Math.random() < 0.6;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = isScroll ? (Math.random() * 2 + 1) : (Math.random() * 3.8 + 1.2);
+      bursts.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: isScroll ? -Math.abs(Math.sin(angle) * speed) - 1.2 : Math.sin(angle) * speed - 0.8,
+        size: isPetal ? (Math.random() * 6 + 4) : (Math.random() * 3 + 1.5),
+        life: 1,
+        decay: Math.random() * 0.018 + 0.012,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.12,
+        isPetal,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)]
+      });
+    }
+
+    function createTouchBurst(x, y) {
+      for (let i = 0; i < 18; i++) {
+        spawnBurstParticle(x, y, false);
+      }
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      createTouchBurst(e.clientX, e.clientY);
     });
+
+    function drawPetal(ctx, x, y, size, rot, color, opacity) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = opacity;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.bezierCurveTo(size * 0.9, -size * 0.5, size * 0.9, size * 0.7, 0, size);
+      ctx.bezierCurveTo(-size * 0.9, size * 0.7, -size * 0.9, -size * 0.5, 0, -size);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateFX() {
+      requestAnimationFrame(animateFX);
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      for (const p of petals) {
+        p.swayPhase += 0.018;
+        p.x += p.speedX + Math.sin(p.swayPhase) * 0.55;
+        p.y += p.speedY;
+        p.rot += p.rotSpeed;
+
+        if (p.y > fxCanvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * fxCanvas.width;
+        }
+        if (p.x > fxCanvas.width + 20) p.x = -20;
+        if (p.x < -20) p.x = fxCanvas.width + 20;
+
+        drawPetal(fxCtx, p.x, p.y, p.size, p.rot, p.color, p.opacity);
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.04;
+        b.rot += b.rotSpeed;
+        b.life -= b.decay;
+
+        if (b.life <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+
+        if (b.isPetal) {
+          drawPetal(fxCtx, b.x, b.y, b.size, b.rot, b.color, b.life);
+        } else {
+          fxCtx.save();
+          fxCtx.globalAlpha = b.life;
+          fxCtx.fillStyle = b.color;
+          fxCtx.shadowColor = b.color;
+          fxCtx.shadowBlur = 10;
+          fxCtx.beginPath();
+          fxCtx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+      }
+    }
+    animateFX();
 
     // --- Scroll Reveal Animation for Cards ---
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
     }, { threshold: 0.12 });
-
     document.querySelectorAll('.card').forEach(card => observer.observe(card));
 
     // --- Live Counter ---
@@ -685,11 +969,61 @@
     updateCounter();
 
     // --- Secret Note ---
-    function revealNote() {
+    function revealNote(e) {
       const note = document.getElementById('secret-note');
       note.style.display = 'block';
       note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (e) createTouchBurst(e.clientX, e.clientY);
     }
+
+    // --- 2-Step Lock Logic (Name + Date) ---
+    const ALLOWED_NAMES = ["ammu", "rosemary", "rose mary", "alfy", "rosammee"];
+    const SPECIAL_DATE = "2026-09-08";
+
+    function showError(msg) {
+      const error = document.getElementById('lock-error');
+      const card = document.getElementById('lock-card');
+      error.innerText = msg;
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+
+    function checkName() {
+      const input = document.getElementById('lock-input');
+      const enteredName = input.value.trim().toLowerCase();
+
+      if (ALLOWED_NAMES.includes(enteredName)) {
+        document.getElementById('lock-error').innerText = "";
+        document.getElementById('step-name').style.display = 'none';
+        document.getElementById('step-date').style.display = 'block';
+        document.getElementById('lock-icon').innerText = "💞";
+        document.getElementById('lock-title').innerText = "One Last Question";
+        document.getElementById('lock-hint').innerText = "When did our journey begin? Select the date ✨";
+      } else {
+        showError("Oops! That's not the magic name 💕");
+        input.value = "";
+      }
+    }
+
+    function checkDate() {
+      const dateInput = document.getElementById('date-input').value;
+      const screen = document.getElementById('lock-screen');
+
+      if (dateInput === SPECIAL_DATE) {
+        screen.classList.add('unlocked');
+        document.body.style.overflowY = 'auto';
+        createTouchBurst(window.innerWidth / 2, window.innerHeight / 2);
+      } else {
+        showError("Not that date! Think about September 💕");
+      }
+    }
+
+    document.getElementById('lock-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkName();
+    });
+
+    document.body.style.overflowY = 'hidden';
   </script>
 </body>
 </html>
